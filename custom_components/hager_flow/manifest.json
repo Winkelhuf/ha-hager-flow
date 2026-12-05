@@ -1,6 +1,6 @@
 {
   "domain": "hager_flow",
-  "name": "Hager flow Modbus Local + API",
+  "name": "Hager flow Modbus + Cloud",
   "codeowners": [
     "@Winkelhuf"
   ],
@@ -12,5 +12,5 @@
   "requirements": [
     "pymodbus>=3.9.0,<4.0.0"
   ],
-  "version": "0.9.0"
+  "version": "1.0.0"
 }

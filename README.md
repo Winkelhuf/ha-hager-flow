@@ -1,4 +1,4 @@
-# Hager flow Modbus Local + API — Home Assistant Integration
+# Hager flow Modbus + Cloud — Home Assistant Integration
 
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2025.12%2B-blue.svg)](https://www.home-assistant.io/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
@@ -9,6 +9,9 @@
 A modern, highly optimized Home Assistant custom integration to monitor and control your **Hager flow Energy Management System (EMS / EMC)** locally over Modbus TCP. It features a strict **Auto-Discovery engine** that automatically maps and dynamically names connected hardware while filtering out offline devices to keep your entities clean.
 
 Reading and most control stay **100 % local** over Modbus. On top of that, an **optional cloud layer** (opt-in, off by default) adds a handful of controls that Hager does **not** expose over Modbus — charging priority, battery-to-car discharge modes, per-wallbox charging strategy, a discharge-down-to-SoC limit, and the emergency power reserve. See [Optional: Cloud Access for Extended Features](#-optional-cloud-access-for-extended-features).
+
+> [!TIP]
+> **Official Hager Energy API:** forecasts, dynamic prices, energy history and more via the documented API (client ID from the customer portal) are available in the separate integration [ha-hager-energy-api](https://github.com/Winkelhuf/ha-hager-energy-api).
 
 ---
 
@@ -183,14 +186,14 @@ If your language isn't listed, Home Assistant falls back to English.
 ### Option 1: Via HACS (recommended once stable)
 
 Once accepted into the HACS default store, you'll be able to find and install
-**Hager flow Modbus Local + API** directly from HACS → Integrations without adding a
+**Hager flow Modbus + Cloud** directly from HACS → Integrations without adding a
 custom repository first.
 
 One-Click Installation: <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=Winkelhuf&repository=ha-hager-flow"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open in HACS" /></a>
 
 1. In Home Assistant open **HACS → Integrations**.
-2. Search for **Hager flow Modbus Local + API**
-3. Install **Hager flow Modbus Local + API** and restart Home Assistant.
+2. Search for **Hager flow Modbus + Cloud**
+3. Install **Hager flow Modbus + Cloud** and restart Home Assistant.
 
 ### Option 2: Via HACS Custom Repository (Current Method)
 Since this integration is not yet part of the HACS default store, you can easily add it manually as a Custom Repository:
@@ -201,7 +204,7 @@ Since this integration is not yet part of the HACS default store, you can easily
    `[https://github.com/Winkelhuf/ha-hager-flow]`
 4. In the **Type** dropdown, select **Integration**.
 5. Click **Add** and wait for HACS to clone the repository.
-6. Find the newly listed **Hager flow Modbus Local + API** card, click **Download**, and select the latest version.
+6. Find the newly listed **Hager flow Modbus + Cloud** card, click **Download**, and select the latest version.
 7. **Restart** Home Assistant.
 
 ### Option 3: Manual Installation (Private Testing)
@@ -218,7 +221,7 @@ Setup has two stages: the **local Modbus** connection (all you need for monitori
 
 ### 1. Local setup (Modbus — required)
 
-1. **Settings → Devices & Services → + Add Integration**, search for **"Hager flow Modbus Local + API"**.
+1. **Settings → Devices & Services → + Add Integration**, search for **"Hager flow Modbus + Cloud"**.
 2. Enter only the **IP address** of your XEM470 (preset: `192.168.70.30`) and click **Submit**.
 3. Done — Auto-Discovery maps your hardware into clean, per-device entities. Nothing else to fill in.
 
