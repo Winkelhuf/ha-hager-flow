@@ -11,7 +11,7 @@ Eine moderne, hochoptimierte Home-Assistant-Integration zur lokalen Überwachung
 Lesen und der Großteil der Steuerung bleiben **100 % lokal** über Modbus. Darüber hinaus gibt es eine **optionale Cloud-Ebene** (opt-in, standardmäßig aus) für Funktionen, die Hager **nicht** über Modbus beschreibbar macht – Ladepriorität, Entladung des Speichers ins Auto, Ladestrategie je Wallbox, Entladegrenze „bis Ladezustand" und die Notstromreserve. Siehe [Optional: Cloud-Zugang für erweiterte Funktionen](#-optional-cloud-zugang-für-erweiterte-funktionen).
 
 > [!TIP]
-> **Offizielle Hager Energy API:** Prognosen, dynamische Strompreise, Energiehistorie und mehr über die dokumentierte API (Client-ID aus dem Kundenportal) gibt es in der eigenen Integration [hager_hagerenergy_API](https://github.com/Winkelhuf/hager_hagerenergy_API).
+> **Offizielle Hager Energy API:** Prognosen, dynamische Strompreise, Energiehistorie und mehr über die dokumentierte API (Client-ID aus dem Kundenportal) gibt es in der eigenen Integration [hager_hagerenergy_API_flow](https://github.com/Winkelhuf/hager_hagerenergy_API_flow).
 
 ---
 

@@ -11,7 +11,7 @@ A modern, highly optimized Home Assistant custom integration to monitor and cont
 Reading and most control stay **100 % local** over Modbus. On top of that, an **optional cloud layer** (opt-in, off by default) adds a handful of controls that Hager does **not** expose over Modbus — charging priority, battery-to-car discharge modes, per-wallbox charging strategy, a discharge-down-to-SoC limit, and the emergency power reserve. See [Optional: Cloud Access for Extended Features](#-optional-cloud-access-for-extended-features).
 
 > [!TIP]
-> **Official Hager Energy API:** forecasts, dynamic prices, energy history and more via the documented API (client ID from the customer portal) are available in the separate integration [hager_hagerenergy_API](https://github.com/Winkelhuf/hager_hagerenergy_API).
+> **Official Hager Energy API:** forecasts, dynamic prices, energy history and more via the documented API (client ID from the customer portal) are available in the separate integration [hager_hagerenergy_API_flow](https://github.com/Winkelhuf/hager_hagerenergy_API_flow).
 
 ---
 
