@@ -5,6 +5,7 @@ import logging
 
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .cloud import CloudTokens, HagerFlowCloudApi, HagerFlowCloudCoordinator
@@ -21,12 +22,18 @@ from .data import HagerFlowConfigEntry, HagerFlowData
 
 _LOGGER = logging.getLogger(__name__)
 
+# In den unveröffentlichten Testversionen 0.10.x gab es hier einen Zugang zur offiziellen Hager Energy API. Der ist jetzt
+# eine eigene Integration (hager_energy_api). Alte Optionen – darunter das Client-Secret –
+# und die alten "(API)"-Entitäten werden beim Start entfernt.
+_LEGACY_API_OPTIONS = ("api_enabled", "api_client_id", "api_client_secret", "api_installation")
+
 # Hier definieren wir, welche Plattformdateien Home Assistant laden soll
 PLATFORMS: list[Platform] = [Platform.SENSOR, Platform.SWITCH, Platform.SELECT, Platform.NUMBER]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: HagerFlowConfigEntry) -> bool:
     """Wird aufgerufen, wenn die Integration in Home Assistant geladen wird."""
+    _async_remove_legacy_api(hass, entry)
     host = entry.data.get("host")
 
     # Erstellt deinen funktionierenden Modbus-Coordinator
@@ -67,6 +74,23 @@ async def async_setup_entry(hass: HomeAssistant, entry: HagerFlowConfigEntry) ->
     entry.async_on_unload(entry.add_update_listener(_async_reload_on_options_change))
 
     return True
+
+
+def _async_remove_legacy_api(hass: HomeAssistant, entry: HagerFlowConfigEntry) -> None:
+    """Reste des früheren API-Zugangs entfernen (vor dem Options-Listener, also ohne Reload)."""
+    if any(key in entry.options for key in _LEGACY_API_OPTIONS):
+        hass.config_entries.async_update_entry(
+            entry, options={k: v for k, v in entry.options.items() if k not in _LEGACY_API_OPTIONS}
+        )
+        _LOGGER.info(
+            "Hager flow: Zugangsdaten der offiziellen API entfernt – dafür gibt es jetzt die Integration "
+            "\"Hager Energy API\" (hager_energy_api)"
+        )
+    registry = er.async_get(hass)
+    prefix = f"{entry.entry_id}_api_"
+    for reg_entry in er.async_entries_for_config_entry(registry, entry.entry_id):
+        if reg_entry.unique_id.startswith(prefix):
+            registry.async_remove(reg_entry.entity_id)
 
 
 async def _async_setup_cloud(hass: HomeAssistant, entry: HagerFlowConfigEntry) -> HagerFlowCloudCoordinator | None:

@@ -6,7 +6,7 @@ LOGGER: Logger = getLogger(__package__)
 
 DOMAIN = "hager_flow"
 # Maßgeblich ist die Version in manifest.json; diese Konstante nur zur Information.
-VERSION = "0.9.0"
+VERSION = "1.0.0"
 
 # Optionaler Cloud-Zugang (Optionen der Integration)
 CONF_CLOUD_ENABLED = "cloud_enabled"
